@@ -1,0 +1,48 @@
+[project]
+# Basic identity of your project — mostly metadata, not functional.
+name = "contract-clause-identifier"
+version = "0.1.0"
+description = "Fine-tuned LLM for legal contract clause identification, with adversarial robustness evaluation."
+requires-python = ">=3.10"   # Refuses to install on an older Python than you tested with.
+
+dependencies = [
+    # --- Data (Day 2 onward) ---
+    "datasets>=2.20.0",       # Hugging Face's library for downloading/loading datasets like CUAD.
+    "pandas>=2.2.0",          # For inspecting/manipulating the data as tables during exploration.
+
+    # --- Training (Week 2, Days 8-14) ---
+    "torch>=2.3.0",           # PyTorch — the actual deep learning framework everything runs on.
+    "transformers>=4.42.0",   # Hugging Face's library for loading and running the LLM itself.
+    "peft>=0.11.0",           # "Parameter-Efficient Fine-Tuning" — this is what implements LoRA.
+    "bitsandbytes>=0.43.0",   # 4-bit quantization — this is the "Q" in QLoRA. GPU-only, remember.
+    "accelerate>=0.31.0",     # Hugging Face helper that manages running training on GPU hardware.
+    "wandb>=0.17.0",          # Weights & Biases — remote experiment tracking/dashboard.
+
+    # --- Adversarial robustness (Week 4, Days 20-23) ---
+    "textattack>=0.3.10",     # Library with pre-built text adversarial attack recipes.
+    "nlpaug>=1.1.11",         # Simpler text perturbation (synonym swap, etc.) for augmentation.
+
+    # --- Backend (Week 5) ---
+    "fastapi>=0.111.0",       # The API framework itself.
+    "uvicorn>=0.30.0",        # The actual server that runs a FastAPI app.
+    "pydantic>=2.7.0",        # Data validation — FastAPI uses this to define request/response shapes.
+    "sqlalchemy>=2.0.30",     # Talks to PostgreSQL from Python (the ORM).
+    "psycopg2-binary>=2.9.9", # The actual low-level PostgreSQL driver SQLAlchemy needs underneath.
+    "pdfplumber>=0.11.0",     # Extracts text from uploaded contract PDFs.
+
+    # --- Dev tooling (used throughout) ---
+    "pytest>=8.2.0",          # Test runner.
+    "black>=24.4.0",          # Auto-formatter — keeps code style consistent without manual effort.
+    "ruff>=0.5.0",            # Linter — catches bugs/style issues (unused imports, etc.) fast.
+]
+
+# --- Below: configuration for the dev tools themselves, also lives in this same file ---
+
+[tool.black]
+line-length = 100          # Max characters per line before black wraps it.
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]      # Tells pytest where to look for tests without you typing the path every time.
