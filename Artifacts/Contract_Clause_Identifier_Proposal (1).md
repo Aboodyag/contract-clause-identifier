@@ -182,7 +182,7 @@ Review items are a 15–30 minute refresher, not a deep dive — you solidify th
 - Review: nothing yet — just get organized
 - Do: set up the repo structure, Python environment, `.gitignore`
 - Commits: (1) initial repo scaffold + `pyproject.toml` (2) `.gitignore` + `.env.example` (3) skeleton README with project goal
-- Done when: environment activates cleanly, 3 commits in
+- Done when: environment activates cleanly
 
 **Day 2 — Explore CUAD**
 - Review: what extractive QA datasets look like (context/question/answer triples); skim 2–3 example contracts manually
