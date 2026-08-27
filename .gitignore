@@ -6,9 +6,13 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-# EDA outputs are small and worth keeping visible without a rerun.
+# EDA/split-stats outputs are small and worth keeping visible without a
+# rerun. The actual *.jsonl label files stay gitignored (reproducible via
+# scripts/build_splits.py, and grow with the dataset).
 !data/processed/eda/
 !data/processed/eda/*
+!data/processed/categories.json
+!data/processed/split_stats.json
 
 __pycache__/
 *.pyc
