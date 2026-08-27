@@ -36,9 +36,7 @@ def extract_clause_type(question: str) -> str:
 def load_raw_split(split: str, raw_dir: Path = RAW_DIR) -> dict:
     path = raw_dir / f"CUAD_v1_{split}.json"
     if not path.exists():
-        raise FileNotFoundError(
-            f"{path} not found. Run `python -m src.data.download` first."
-        )
+        raise FileNotFoundError(f"{path} not found. Run `python -m src.data.download` first.")
     return json.loads(path.read_text())
 
 
@@ -54,10 +52,7 @@ def parse_split(split: str, raw_dir: Path = RAW_DIR) -> list[ClauseExample]:
 
         for qa in paragraph["qas"]:
             clause_type = extract_clause_type(qa["question"])
-            spans = [
-                ClauseSpan(text=a["text"], start=a["answer_start"])
-                for a in qa["answers"]
-            ]
+            spans = [ClauseSpan(text=a["text"], start=a["answer_start"]) for a in qa["answers"]]
             examples.append(
                 ClauseExample(
                     contract_id=contract_id,

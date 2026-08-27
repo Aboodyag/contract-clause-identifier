@@ -62,8 +62,10 @@ def main(out_dir: Path = DEFAULT_OUT_DIR, top_k: int = DEFAULT_TOP_K) -> None:
 
     categories = select_top_k_categories(examples, top_k=top_k)
     filtered = filter_to_categories(examples, categories)
-    print(f"Filtered to top {top_k} categories: {len(filtered)} examples "
-          f"({len({e.contract_id for e in filtered})} contracts).")
+    print(
+        f"Filtered to top {top_k} categories: {len(filtered)} examples "
+        f"({len({e.contract_id for e in filtered})} contracts)."
+    )
 
     splits = build_splits(filtered, fractions=DEFAULT_FRACTIONS, seed=DEFAULT_SEED)
     validate_no_leakage(splits)

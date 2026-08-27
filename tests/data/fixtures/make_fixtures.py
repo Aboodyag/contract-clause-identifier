@@ -21,7 +21,7 @@ def _qas(contract_id: str, present: dict[str, list[tuple[str, int]]]) -> list[di
         qas.append(
             {
                 "question": (
-                    f'Highlight the parts (if any) of this contract related to '
+                    f"Highlight the parts (if any) of this contract related to "
                     f'"{category}" that should be reviewed by a lawyer. '
                     f"Details: test detail."
                 ),
@@ -67,9 +67,7 @@ def build(split: str) -> dict:
     data = [
         {
             "title": c["title"],
-            "paragraphs": [
-                {"context": c["context"], "qas": _qas(c["title"], c["present"])}
-            ],
+            "paragraphs": [{"context": c["context"], "qas": _qas(c["title"], c["present"])}],
         }
         for c in contracts
     ]

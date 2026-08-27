@@ -14,7 +14,7 @@ FIXTURE_DIR = Path(__file__).parent / "fixtures"
 
 def test_extract_clause_type():
     question = (
-        'Highlight the parts (if any) of this contract related to '
+        "Highlight the parts (if any) of this contract related to "
         '"Governing Law" that should be reviewed by a lawyer. Details: x'
     )
     assert extract_clause_type(question) == "Governing Law"

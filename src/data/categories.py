@@ -27,7 +27,9 @@ def select_top_k_categories(examples: list[ClauseExample], top_k: int = DEFAULT_
     return [cat for cat, _ in ranked[:top_k]]
 
 
-def filter_to_categories(examples: list[ClauseExample], categories: list[str]) -> list[ClauseExample]:
+def filter_to_categories(
+    examples: list[ClauseExample], categories: list[str]
+) -> list[ClauseExample]:
     """Keep only examples whose clause_type is in `categories`."""
     keep = set(categories)
     return [e for e in examples if e.clause_type in keep]

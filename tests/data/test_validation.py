@@ -13,10 +13,10 @@ import json
 
 import pytest
 
+from scripts.build_splits import DEFAULT_OUT_DIR
 from src.data.parser import RAW_DIR, load_raw_split, parse_all, validate_categories
 from src.data.schema import ClauseExample
 from src.data.splits import validate_no_leakage
-from scripts.build_splits import DEFAULT_OUT_DIR
 
 RAW_AVAILABLE = (RAW_DIR / "CUAD_v1_train.json").exists() and (
     RAW_DIR / "CUAD_v1_test.json"

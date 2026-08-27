@@ -10,7 +10,9 @@ from src.data.splits import (
 
 def _examples_for_contracts(contract_ids, categories=("Parties", "Governing Law")):
     return [
-        ClauseExample(contract_id=cid, split="train", clause_type=cat, context=f"ctx-{cid}", spans=[])
+        ClauseExample(
+            contract_id=cid, split="train", clause_type=cat, context=f"ctx-{cid}", spans=[]
+        )
         for cid in contract_ids
         for cat in categories
     ]
@@ -56,9 +58,7 @@ def test_build_splits_keeps_all_examples_for_one_contract_together():
     # every contract's examples must all land in the same split
     for cid in CONTRACT_IDS:
         this_contract_examples = [e for e in examples if e.contract_id == cid]
-        found_in = [
-            name for name, exs in splits.items() if any(e.contract_id == cid for e in exs)
-        ]
+        found_in = [name for name, exs in splits.items() if any(e.contract_id == cid for e in exs)]
         assert found_in == [found_in[0]], f"{cid} appears in {found_in}"
         assert len(this_contract_examples) == 2  # 2 categories per contract
 

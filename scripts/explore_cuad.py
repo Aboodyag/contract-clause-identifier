@@ -25,7 +25,8 @@ def main(out_dir: Path = DEFAULT_OUT_DIR) -> None:
 
     examples = parse_all()
     validate_categories(examples)
-    print(f"Parsed {len(examples)} clause examples from {len(set(e.contract_id for e in examples))} contracts.")
+    n_contracts = len({e.contract_id for e in examples})
+    print(f"Parsed {len(examples)} clause examples from {n_contracts} contracts.")
 
     # --- Class distribution ---
     presence = category_presence_counts(examples)
@@ -51,7 +52,9 @@ def main(out_dir: Path = DEFAULT_OUT_DIR) -> None:
     # --- Imbalance ---
     imbalance = imbalance_report(examples)
     print("\nImbalance:")
-    print(f"  overall present rate across all (contract, category) pairs: {imbalance['overall_present_rate']:.1%}")
+    print(
+        f"  overall present rate across all (contract, category) pairs: {imbalance['overall_present_rate']:.1%}"
+    )
     print(f"  most common:  {imbalance['most_common_category']}")
     print(f"  least common: {imbalance['least_common_category']}")
     print(f"  most/least ratio: {imbalance['most_to_least_common_ratio']:.1f}x")
@@ -62,9 +65,7 @@ def main(out_dir: Path = DEFAULT_OUT_DIR) -> None:
         "n_contracts": len(lengths),
         "category_presence_rate": dict(ranked),
         "contract_length_summary": summary,
-        "imbalance": {
-            k: v for k, v in imbalance.items() if k != "presence_rate_by_category"
-        },
+        "imbalance": {k: v for k, v in imbalance.items() if k != "presence_rate_by_category"},
     }
     report_path = out_dir / "eda_report.json"
     report_path.write_text(json.dumps(report, indent=2, default=str))

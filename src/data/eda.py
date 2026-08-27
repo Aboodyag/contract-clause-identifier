@@ -42,7 +42,7 @@ def length_summary(lengths: dict[str, int]) -> dict[str, float]:
     sorted_values = sorted(values)
 
     def percentile(p: float) -> float:
-        idx = min(len(sorted_values) - 1, int(round(p / 100 * (len(sorted_values) - 1))))
+        idx = min(len(sorted_values) - 1, round(p / 100 * (len(sorted_values) - 1)))
         return sorted_values[idx]
 
     return {
@@ -76,9 +76,7 @@ def imbalance_report(examples: list[ClauseExample]) -> dict:
     most_common = sorted_rates[-1] if sorted_rates else None
     least_common = sorted_rates[0] if sorted_rates else None
     ratio = (
-        most_common[1] / least_common[1]
-        if least_common and least_common[1] > 0
-        else float("inf")
+        most_common[1] / least_common[1] if least_common and least_common[1] > 0 else float("inf")
     )
 
     return {
