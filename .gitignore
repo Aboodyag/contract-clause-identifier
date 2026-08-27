@@ -1,4 +1,15 @@
 .venv/*
 .DS_Store
 
+# Dataset artifacts: reproducible via src/data/download.py, not committed.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
 
