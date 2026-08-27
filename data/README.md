@@ -229,3 +229,19 @@ text is deliberately *not* repeated in these files (it would otherwise be
 duplicated once per clause category, same wastefulness as the raw Hub
 table — see "Raw format"). Downstream code should re-join `context` from
 `data/raw/` by `contract_id` when it's actually needed.
+
+## Tests
+
+`tests/data/` mirrors `src/data/` one-to-one, plus one integration module:
+
+- `test_download.py`, `test_parser.py`, `test_eda.py`, `test_categories.py`,
+  `test_splits.py` — unit tests for each `src/data/` module, run against
+  small hand-checked fixtures (`tests/data/fixtures/`) or synthetic data.
+  These always run, no network or download required.
+- `test_validation.py` — integration checks against the *real* downloaded
+  and processed dataset (510-contract count, 41-category count, no
+  train/test title overlap, no split leakage, `is_present` consistency
+  with `spans`, etc.). Each test skips itself if the relevant artifact
+  isn't present, since `data/raw/` and `data/processed/*.jsonl` are
+  gitignored — run `python -m src.data.download` and
+  `python -m scripts.build_splits` first to exercise these for real.
