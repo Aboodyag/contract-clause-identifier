@@ -6,6 +6,9 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+# EDA outputs are small and worth keeping visible without a rerun.
+!data/processed/eda/
+!data/processed/eda/*
 
 __pycache__/
 *.pyc

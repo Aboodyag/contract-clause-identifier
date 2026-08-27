@@ -1,0 +1,72 @@
+{
+  "n_examples": 20910,
+  "n_contracts": 510,
+  "category_presence_rate": {
+    "Document Name": 1.0,
+    "Parties": 0.9980392156862745,
+    "Agreement Date": 0.9215686274509803,
+    "Governing Law": 0.8568627450980392,
+    "Expiration Date": 0.8098039215686275,
+    "Effective Date": 0.7647058823529411,
+    "Anti-Assignment": 0.7333333333333333,
+    "Cap On Liability": 0.5392156862745098,
+    "License Grant": 0.5,
+    "Audit Rights": 0.4196078431372549,
+    "Termination For Convenience": 0.3588235294117647,
+    "Post-Termination Services": 0.3568627450980392,
+    "Exclusivity": 0.35294117647058826,
+    "Renewal Term": 0.34509803921568627,
+    "Revenue/Profit Sharing": 0.3254901960784314,
+    "Insurance": 0.3254901960784314,
+    "Minimum Commitment": 0.3235294117647059,
+    "Non-Transferable License": 0.27058823529411763,
+    "Ip Ownership Assignment": 0.24313725490196078,
+    "Change Of Control": 0.2372549019607843,
+    "Non-Compete": 0.23333333333333334,
+    "Notice Period To Terminate Renewal": 0.21764705882352942,
+    "Uncapped Liability": 0.21764705882352942,
+    "Covenant Not To Sue": 0.19607843137254902,
+    "Rofr/Rofo/Rofn": 0.16666666666666666,
+    "Volume Restriction": 0.1607843137254902,
+    "Competitive Restriction Exception": 0.14901960784313725,
+    "Warranty Duration": 0.14705882352941177,
+    "Irrevocable Or Perpetual License": 0.13725490196078433,
+    "Liquidated Damages": 0.11960784313725491,
+    "No-Solicit Of Employees": 0.11568627450980393,
+    "Affiliate License-Licensee": 0.11568627450980393,
+    "Joint Ip Ownership": 0.09019607843137255,
+    "Non-Disparagement": 0.07450980392156863,
+    "No-Solicit Of Customers": 0.06666666666666667,
+    "Third Party Beneficiary": 0.06274509803921569,
+    "Most Favored Nation": 0.054901960784313725,
+    "Affiliate License-Licensor": 0.045098039215686274,
+    "Unlimited/All-You-Can-Eat-License": 0.03333333333333333,
+    "Price Restrictions": 0.029411764705882353,
+    "Source Code Escrow": 0.025490196078431372
+  },
+  "contract_length_summary": {
+    "n": 510,
+    "min": 645,
+    "max": 338211,
+    "mean": 52563.00588235294,
+    "median": 33143.0,
+    "stdev": 55946.484865129896,
+    "p25": 16402,
+    "p75": 66442,
+    "p95": 163199
+  },
+  "imbalance": {
+    "n_contracts": 510,
+    "n_categories": 41,
+    "most_common_category": [
+      "Document Name",
+      1.0
+    ],
+    "least_common_category": [
+      "Source Code Escrow",
+      0.025490196078431372
+    ],
+    "most_to_least_common_ratio": 39.23076923076923,
+    "overall_present_rate": 0.32051649928263987
+  }
+}
