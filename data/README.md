@@ -63,7 +63,7 @@ Verified on load: every contract has exactly 41 `qas` entries; `context`
 is identical across all rows sharing a title; `train`/`test` titles do not
 overlap (408 train contracts, 102 test contracts, 0 shared) — CUAD already
 ships a document-level split, which this project's own split-building step
-builds on (documented in a later section, once that code exists).
+builds on for a val carve-out.
 
 ## Clause categories
 
@@ -121,5 +121,64 @@ that single number suggests: it's not evenly 32% per category, it ranges
 from 100% (Document Name) down to 2.5% (Source Code Escrow) — a 39x ratio
 between the most and least common category. Categories at the rare end have
 very few positive examples in absolute terms (13–46 contracts out of 510),
-which will matter directly for the scoping decision (documented in a later
-section, once `src/data/categories.py` exists to enforce it).
+which will matter directly for the scoping decision below.
+
+## Scoping decision: subsample to the 15 most common categories
+
+**Decision:** for Week 2+ (fine-tuning, out of scope for this week but the
+reason to decide now is that the split-building step below needs to know
+which categories to carry forward), use the **15 most common clause
+categories** by presence rate rather than all 41. The full 41-category
+parse is kept in `src/data/parser.py` and nothing is deleted — this is a
+filter applied at split-building time
+(`src/data/categories.select_top_k_categories`), not a change to the raw
+data or the parser.
+
+Selected categories (presence rate, count out of 510):
+
+| # | Category | Presence rate | Count |
+|---|---|---|---|
+| 1 | Document Name | 100.0% | 510 |
+| 2 | Parties | 99.8% | 509 |
+| 3 | Agreement Date | 92.2% | 470 |
+| 4 | Governing Law | 85.7% | 437 |
+| 5 | Expiration Date | 81.0% | 413 |
+| 6 | Effective Date | 76.5% | 390 |
+| 7 | Anti-Assignment | 73.3% | 374 |
+| 8 | Cap On Liability | 53.9% | 275 |
+| 9 | License Grant | 50.0% | 255 |
+| 10 | Audit Rights | 42.0% | 214 |
+| 11 | Termination For Convenience | 35.9% | 183 |
+| 12 | Post-Termination Services | 35.7% | 182 |
+| 13 | Exclusivity | 35.3% | 180 |
+| 14 | Renewal Term | 34.5% | 176 |
+| 15 | Insurance | 32.5% | 166 |
+
+Rank 15 is a tie: Insurance and Revenue/Profit Sharing are both present in
+exactly 166/510 contracts (32.549%). `select_top_k_categories` breaks ties
+alphabetically for determinism, which is why Insurance is included and
+Revenue/Profit Sharing (next at the same rate) is not — an arbitrary but
+reproducible choice between two categories with identical support.
+
+**Reasoning:**
+
+1. **Sample size per split.** With 510 contracts split ~80/10/10 by
+   document, a category present in only 13–46 contracts total (the bottom
+   10) would land maybe 1–4 positive examples in val and test each — too
+   few to compute a remotely stable per-category F1, let alone fine-tune
+   on. The 15th-ranked category (166 contracts) still yields a workable
+   number of positives in every split; the tail thins fast past rank ~20.
+2. **This is a capacity decision, not a data-quality dodge.** All 41
+   categories parse cleanly (validated: every contract has exactly 41 qas,
+   0 malformed questions). The cut is about what's learnable and
+   evaluable with 510 contracts and a solo one-month project, not about
+   problems with CUAD itself.
+3. **The selected 15 are also the practically useful ones.** They cover
+   contract identification (name, parties, dates), the clauses a lawyer
+   would check first (governing law, assignment, liability cap,
+   termination, exclusivity, renewal), and licensing/insurance terms — a
+   defensible product scope, not an arbitrary frequency cutoff.
+4. **Reversible.** Because subsampling happens at the split-building step
+   and the full 41-category parse is untouched, extending to more
+   categories later (e.g. if training data proves sufficient) is a
+   one-line config change (`top_k`), not a pipeline rebuild.
